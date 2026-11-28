@@ -18,6 +18,25 @@
             background-color: #F7F7FC;
         }
 
+        /* NAVBAR LOGIN BUTTON FIX */
+        .navbar .login-btn {
+            font-size: 14px;
+            padding: 6px 14px;
+            line-height: 1.4;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 34px;
+        }
+
+        .navbar .login-btn i {
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        /* Contact Page Heading */
         .contact-banner {
             background: #29204A;
             color: white;
@@ -35,6 +54,7 @@
             margin-bottom: 0;
         }
 
+        /* Main Contact Section */
         .contact-section {
             padding-top: 45px;
             padding-bottom: 45px;
@@ -83,6 +103,7 @@
             color: #29204A;
         }
 
+        /* Contact Form */
         .contact-card .form-label {
             color: #29204A;
             font-weight: 600;
@@ -113,6 +134,7 @@
             color: white;
         }
 
+        /* Map */
         .map-section {
             margin-bottom: 45px;
         }
@@ -147,19 +169,21 @@
             .map-section iframe {
                 height: 280px;
             }
+
+            .navbar .login-btn {
+                margin-top: 10px;
+                margin-bottom: 10px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<!-- NAVBAR: SAME AS INDEX.HTML -->
+<!-- NAVBAR -->
 
 <nav class="navbar navbar-expand-sm bg-info navbar-dark">
     <div class="container-fluid">
-
-        <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-        </nav>
 
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse"
@@ -168,6 +192,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
             <ul class="navbar-nav">
 
                 <li class="nav-item">
@@ -177,7 +202,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="product.html">product</a>
+                    <a class="nav-link text-dark" href="product.html">
+                        product
+                    </a>
                 </li>
 
                 <li class="nav-item">
@@ -187,7 +214,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="service.html">Services</a>
+                    <a class="nav-link text-dark" href="service.html">
+                        Services
+                    </a>
                 </li>
 
                 <li class="nav-item">
@@ -196,12 +225,15 @@
                     </a>
                 </li>
 
-                <button type="button" class="btn btn-primary"
-                    data-bs-toggle="modal" data-bs-target="#myModal">
-                    Login<i class="fa-solid fa-right-to-bracket"></i>
-                </button>
-
             </ul>
+
+            <button type="button"
+                class="btn btn-primary btn-sm login-btn ms-sm-auto"
+                data-bs-toggle="modal"
+                data-bs-target="#myModal">
+                Login <i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+
         </div>
     </div>
 </nav>
@@ -223,6 +255,7 @@
             </div>
 
             <div class="modal-body">
+
                 <div class="col-sm-6">
 
                     <form action="/action_page.php">
@@ -266,11 +299,14 @@
                     </form>
 
                 </div>
+
             </div>
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-danger"
-                    data-bs-dismiss="modal">Sumbit</button>
+                    data-bs-dismiss="modal">
+                    Sumbit
+                </button>
             </div>
 
         </div>
@@ -286,10 +322,12 @@
 </div>
 
 
-<!-- CONTACT SECTION -->
+<!-- CONTACT INFORMATION AND ORDER FORM -->
 
 <div class="container contact-section">
     <div class="row g-4">
+
+        <!-- ADDRESS INFORMATION -->
 
         <div class="col-lg-5 col-md-6">
             <div class="contact-card">
@@ -297,6 +335,7 @@
                 <h3>Contact Information</h3>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
@@ -305,9 +344,11 @@
                         <strong>Our Address</strong>
                         <p>Near Sandipani temple, Airport, Porbandar, 360575, Gujarat, India.</p>
                     </div>
+
                 </div>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-phone"></i>
                     </div>
@@ -316,9 +357,11 @@
                         <strong>Mobile Number</strong>
                         <p>6351713031</p>
                     </div>
+
                 </div>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-clock"></i>
                     </div>
@@ -327,9 +370,11 @@
                         <strong>Delivery Time</strong>
                         <p>24 X 7</p>
                     </div>
+
                 </div>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
@@ -338,6 +383,7 @@
                         <strong>Email</strong>
                         <p>kanakiavedika0@gmail.com</p>
                     </div>
+
                 </div>
 
             </div>
@@ -355,6 +401,7 @@
 
                     <div class="mb-3">
                         <label for="orderName" class="form-label">Full Name:</label>
+
                         <input type="text" class="form-control"
                             id="orderName" name="name"
                             placeholder="Enter your name" required>
@@ -362,6 +409,7 @@
 
                     <div class="mb-3">
                         <label for="orderEmail" class="form-label">Email:</label>
+
                         <input type="email" class="form-control"
                             id="orderEmail" name="email"
                             placeholder="Enter your email" required>
@@ -369,6 +417,7 @@
 
                     <div class="mb-3">
                         <label for="orderMobile" class="form-label">Mobile Number:</label>
+
                         <input type="tel" class="form-control"
                             id="orderMobile" name="mobile"
                             placeholder="Enter mobile number"
@@ -377,18 +426,21 @@
 
                     <div class="mb-3">
                         <label for="orderAddress" class="form-label">Address:</label>
+
                         <textarea class="form-control" id="orderAddress"
                             name="address" rows="3"
                             placeholder="Enter your address" required></textarea>
                     </div>
 
                     <div class="form-check mb-3">
+
                         <input class="form-check-input" type="checkbox"
                             id="rememberOrder" name="remember">
 
                         <label class="form-check-label" for="rememberOrder">
                             Remember me
                         </label>
+
                     </div>
 
                     <button type="submit" class="submit-btn">
@@ -425,30 +477,45 @@
 <footer class="footer mt-5 bg-dark text-white">
 
     <div class="container">
+
         <div class="row">
 
             <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+
                 <h5 class="text-uppercase">Electro Verse</h5>
 
-                <p>Near Sandipani temple,Airport,Porbandar,360575,Gujrat ,India.</p>
+                <p>
+                    Near Sandipani temple,Airport,Porbandar,360575,Gujrat ,India.
+                </p>
+
             </div>
 
             <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+
                 <h5 class="text-uppercase">Quick Links</h5>
 
                 <ul class="list-unstyled">
+
                     <li><a href="index.html" class="text-white">Home</a></li>
+
                     <li><a href="product.html" class="text-white">Product</a></li>
+
                     <li><a href="aboutus.html" class="text-white">about Us</a></li>
+
                     <li><a href="service.html" class="text-white">Services</a></li>
+
                     <li><a href="contact.html" class="text-white">Contact Us</a></li>
+
                 </ul>
+
             </div>
 
             <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+
                 <h5 class="text-uppercase">Contact Us</h5>
 
                 <p><b>Email: kanakiavedika0@gmail.com</b></p>
+
                 <p><b>Phone: +91 9016504447</b></p>
 
                 <div class="social-icons">
@@ -474,13 +541,19 @@
                     </a>
 
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
     <div class="text-center py-1 bg-secondary">
-        <small>© 2007-2024, electro verse.com, Inc. or its affiliates</small>
+
+        <small>
+            © 2007-2024, electro verse.com, Inc. or its affiliates
+        </small>
+
     </div>
 
 </footer>
