@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Electro Verse</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7fc;
+      color: #222;
+    }
+
+    .page-banner {
+      background: #29204a;
+      color: #fff;
+      text-align: center;
+      padding: 30px 15px;
+    }
+    .page-banner h1 {
+      color: #28d7ff;
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .page-banner p { margin: 0; font-size: 15px; }
+
+    .about-wrap, .services-wrap {
+      max-width: 1120px;
+      margin: 35px auto 42px;
+      padding: 0 18px;
+    }
+    .about-card {
+      background: #fff;
+      border: 1px solid #e8e6f2;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 7px rgba(23,20,43,.06);
+    }
+    .about-card h2 {
+      color: #29204a;
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .about-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+      color: #444;
+    }
+
+    .intro { text-align: center; margin-bottom: 28px; }
+    .intro h2 {
+      color: #29204a;
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .intro p {
+      max-width: 760px;
+      margin: auto;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid #e8e6f2;
+      border-radius: 9px;
+      padding: 28px 22px;
+      height: 100%;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(23,20,43,.06);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 15px rgba(23,20,43,.12);
+    }
+    .service-icon { color: #7867ff; font-size: 35px; margin-bottom: 17px; }
+    .service-card h3 {
+      color: #29204a;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .service-card p { color: #555; font-size: 15px; line-height: 1.7; margin: 0; }
+    .help-section {
+      background: #29204a;
+      color: #fff;
+      text-align: center;
+      padding: 27px 15px;
+      margin-top: 35px;
+      border-radius: 8px;
+    }
+    .help-section h2 { color: #28d7ff; font-size: 23px; margin-bottom: 9px; }
+    .help-section p { margin: 0 0 16px; font-size: 15px; }
+    .contact-btn {
+      display: inline-block;
+      background: #7867ff;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-btn:hover { background: #6251e8; color: #fff; }
+
+    /* Footer copied from the Home page structure and content */
+    .footer { background: #17142b !important; color: #fff; }
+    .footer h5 { color: #28d7ff; margin-bottom: 8px; }
+    .footer p, .footer a { font-size: 14px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: #28d7ff !important; }
+    .social-icons a { display: inline-block; margin-right: 10px; font-size: 15px; }
+
+    .modal-header { background: #17142b; color: #fff; }
+    .modal-header .btn-close { filter: invert(1); }
+
+    @media (max-width: 575.98px) {
+      .navbar .navbar-nav { align-items: flex-start; padding-top: 8px; }
+      .navbar .nav-link.text-dark { padding: 9px 4px !important; }
+      .login-button { margin: 8px 0 4px; }
+      .page-banner { padding: 24px 12px; }
+      .page-banner h1 { font-size: 25px; }
+      .about-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR: copied from your Home page so the font and Bootstrap styling stay the same -->
+  <nav class="navbar navbar-expand-sm bg-info navbar-dark">
+    <div class="container-fluid">
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#collapsibleNavbar"
+        aria-controls="collapsibleNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav w-100">
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="index.html">
+              Home<i class="fa-solid fa-house-chimney"></i>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="product.html">product</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="aboutus.html">
+              About us <i class="fa-solid fa-address-card"></i>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="service.html">Services</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="contact.html">
+              Contact Us<i class="fa-solid fa-address-book"></i>
+            </a>
+          </li>
+
+          <li class="nav-item ms-auto">
+            <button type="button" class="btn btn-primary"
+              data-bs-toggle="modal" data-bs-target="#myModal">
+              Login<i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- LOGIN MODAL: same fields and Bootstrap modal target as Home page -->
+  <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="myModalLabel">sign in <i class="fa-solid fa-user-plus"></i></h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form action="/action_page.php">
+            <div class="mb-3 mt-3">
+              <label for="email" class="form-label">Email:</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter email" name="email">
+            </div>
+            <div class="mb-3">
+              <label for="pwd" class="form-label">Password:</label>
+              <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pswd">
+            </div>
+            <div class="mb-3 mt-3">
+              <label for="mobile" class="form-label">Mobile Number:</label>
+              <input type="tel" class="form-control" id="mobile" placeholder="Enter Mobile Number" name="mobile">
+            </div>
+            <div class="mb-3 mt-3">
+              <label for="address" class="form-label">Address</label>
+              <input type="text" class="form-control" id="address" placeholder="Enter Address" name="address">
+            </div>
+            <div class="form-check mb-3">
+              <label class="form-check-label">
+                <input class="form-check-input" type="checkbox" name="remember"> Remember me
+              </label>
+            </div>
+            <button type="submit" class="btn btn-danger">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <header class="page-banner">
+    <h1>OUR SERVICES</h1>
+    <p>Simple, reliable services for your electronics shopping</p>
+  </header>
+
+  <main class="services-wrap">
+    <section class="intro">
+      <h2>How Can We Help You?</h2>
+      <p>At Electro Verse, we aim to make your electronics shopping easy and convenient. Explore our services and contact us whenever you need assistance.</p>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <section class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3>Online Shopping</h3>
+          <p>Browse our range of electronic products and choose the items that match your needs. Our website makes it easy to explore products from one place.</p>
+        </section>
+      </div>
+      <div class="col-md-4">
+        <section class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Delivery Service</h3>
+          <p>We provide delivery support for your orders so you can receive your selected electronics conveniently at your address.</p>
+        </section>
+      </div>
+      <div class="col-md-4">
+        <section class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Customer Support</h3>
+          <p>Need help with a product or an order? Contact our team for information and assistance. We are happy to help you.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="help-section">
+      <h2>Need Any Help?</h2>
+      <p>For questions or more information, get in touch with us.</p>
+      <a class="contact-btn" href="contact.html">Contact Us</a>
+    </section>
+  </main>
+  <!-- FOOTER: same content and Bootstrap grid structure as Home page -->
+  <footer class="footer mt-5 bg-dark text-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase">Electro Verse</h5>
+          <p>Near Sandipani temple,Airport,Porbandar,360575,Gujrat,India.</p>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">Home</a></li>
+            <li><a href="product.html" class="text-white">Product</a></li>
+            <li><a href="aboutus.html" class="text-white">about Us</a></li>
+            <li><a href="contact.html" class="text-white">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase">Contact Us</h5>
+          <p><b>Email: kanakiavedika0@gmail.com</b></p>
+          <p><b>Phone: +91 9016504447</b></p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fab fa-facebook-f ml-2 text-warning"></i></a>
+            <a href="https://www.twitter.com/" aria-label="Twitter"><i class="fab fa-twitter ml-2 text-warning"></i></a>
+            <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram ml-2 text-warning"></i></a>
+            <a href="https://www.linkedin-in.com/" aria-label="LinkedIn"><i class="fab fa-linkedin-in ml-2 text-warning"></i></a>
+            <a href="https://www.youtube.com/channel/" aria-label="YouTube"><i class="fa-brands fa-youtube text-warning"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center py-1 bg-secondary">
+      <small>© 2007-2024, electro verse.com, Inc. or its affiliates</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

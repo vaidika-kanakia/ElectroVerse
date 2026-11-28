@@ -1,0 +1,350 @@
+
+/* =========================================
+   ELECTRO VERSE - SIMPLE WEBSITE DESIGN
+   ========================================= */
+
+:root {
+    --dark-purple: #17142B;
+    --purple: #29204A;
+    --main-purple: #7867FF;
+    --cyan: #28D7FF;
+    --light-bg: #F7F7FC;
+    --white: #FFFFFF;
+}
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg) !important;
+    color: #29243D;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.navbar.bg-info {
+    background-color: var(--dark-purple) !important;
+    padding: 12px 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Hide empty nested navbar */
+.navbar .container-fluid > .navbar {
+    display: none;
+}
+
+/* Navbar main layout */
+.navbar .collapse.navbar-collapse {
+    width: 100%;
+}
+
+/* Navigation links */
+.navbar .navbar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Individual links */
+.navbar .nav-link,
+.navbar .nav-link.text-dark {
+    color: white !important;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+/* Hover effect */
+.navbar .nav-link:hover {
+    background-color: var(--purple);
+    color: var(--cyan) !important;
+}
+
+/* LOGIN BUTTON - MOVE TO RIGHT */
+.navbar .navbar-nav > .btn-primary {
+    margin-left: auto;
+    background-color: var(--main-purple);
+    border: 1px solid var(--main-purple);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+/* Login hover */
+.navbar .navbar-nav > .btn-primary:hover {
+    background-color: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--dark-purple);
+}
+
+/* Navbar toggler */
+.navbar-toggler {
+    border: 1px solid var(--cyan);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* =========================================
+   LOGIN MODAL
+   ========================================= */
+
+#myModal .modal-content {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* Modal heading */
+#myModal .modal-header {
+    background-color: var(--dark-purple);
+    color: white;
+    padding: 18px 22px;
+    border-bottom: none;
+}
+
+#myModal .modal-title {
+    color: white;
+    font-size: 22px;
+}
+
+/* Close button */
+#myModal .btn-close {
+    filter: invert(1);
+}
+
+/* Modal body */
+#myModal .modal-body {
+    background-color: #FFFFFF;
+    padding: 22px;
+}
+
+/* Make form full width */
+#myModal .modal-body .col-sm-6 {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+}
+
+/* Form labels */
+#myModal .form-label {
+    color: var(--purple);
+    font-weight: 500;
+}
+
+/* Input fields */
+#myModal .form-control {
+    width: 100%;
+    border: 1px solid #D8D2EF;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+/* Input focus */
+#myModal .form-control:focus {
+    border-color: var(--main-purple);
+    box-shadow: 0 0 0 0.15rem rgba(120,103,255,0.2);
+}
+
+/* Remember me */
+#myModal .form-check-input:checked {
+    background-color: var(--main-purple);
+    border-color: var(--main-purple);
+}
+
+/* Modal footer */
+#myModal .modal-footer {
+    background-color: #F7F7FC;
+    padding: 14px 22px;
+    border-top: 1px solid #E8E4F5;
+}
+
+/* Submit button */
+#myModal .modal-footer .btn-danger {
+    background-color: var(--main-purple);
+    border-color: var(--main-purple);
+    color: white;
+    border-radius: 6px;
+    padding: 9px 22px;
+}
+
+/* Submit hover */
+#myModal .modal-footer .btn-danger:hover {
+    background-color: var(--purple);
+    border-color: var(--purple);
+}
+
+/* =========================================
+   NOTICE BAR
+   ========================================= */
+
+#row {
+    background-color: var(--purple) !important;
+    color: white;
+}
+
+/* =========================================
+   GENERAL BUTTONS
+   ========================================= */
+
+.btn-primary {
+    background-color: var(--main-purple);
+    border-color: var(--main-purple);
+}
+
+.btn-primary:hover {
+    background-color: var(--purple);
+    border-color: var(--purple);
+}
+
+/* =========================================
+   CAROUSELS
+   ========================================= */
+
+#demo,
+#img {
+    margin: 0;
+    padding: 0;
+}
+
+#demo .carousel-inner,
+#img .carousel-inner {
+    overflow: hidden;
+    background-color: white;
+}
+
+#demo .carousel-item img,
+#img .carousel-item img {
+    display: block;
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+    object-position: center;
+    background-color: white;
+}
+
+/* =========================================
+   PRODUCT CARDS
+   ========================================= */
+
+.card {
+    background-color: white;
+    border: 1px solid #DED9F5 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(41,32,74,0.15);
+    transform: translateY(-3px);
+}
+
+.card-img-top {
+    object-fit: contain;
+    background-color: white;
+}
+
+.card-title {
+    color: var(--purple);
+}
+
+/* =========================================
+   CONTACT FORM
+   ========================================= */
+
+#form,
+#contact {
+    border: 1px solid var(--main-purple) !important;
+    border-radius: 8px;
+    padding: 12px;
+    background-color: white;
+}
+
+.form-control:focus {
+    border-color: var(--main-purple);
+    box-shadow: 0 0 0 0.15rem rgba(120,103,255,0.2);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer.bg-dark {
+    background-color: var(--dark-purple) !important;
+    color: white;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: var(--cyan) !important;
+}
+
+.footer h5 {
+    color: var(--cyan);
+}
+
+.social-icons a {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media screen and (max-width: 575px) {
+
+    .navbar {
+        padding: 8px 12px;
+    }
+
+    .navbar .navbar-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .navbar .navbar-nav > .btn-primary {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    #myModal .modal-dialog {
+        margin: 12px;
+    }
+
+    #myModal .modal-body {
+        padding: 15px;
+    }
+
+    #demo .carousel-item img,
+    #img .carousel-item img {
+        height: 250px;
+    }
+
+    .card {
+        width: 100% !important;
+    }
+}

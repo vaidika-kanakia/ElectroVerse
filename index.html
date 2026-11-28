@@ -1,274 +1,389 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Electro Verse</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electro Verse</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+    }
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    body {
+      background-color: rgb(155, 219, 221);
+    }
 
-    <style>
-        html,
-        body{
-            height:100%;
-            margin:0;
-        }
+    /* HOMEPAGE NOTICE DESIGN */
+    #row.notice-bar {
+      width: 100%;
+      min-height: 75px;
+      height: auto;
+      padding: 10px 15px;
+      background-color: #29204A !important;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
 
-        body{
-            display:flex;
-            flex-direction:column;
-        }
+    .notice-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
 
-        main{
-            flex:1;
-        }
+    .notice-title {
+      color: #28D7FF;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
 
-        footer a{
-            text-decoration:none;
-        }
+    .notice-title i {
+      margin: 0 7px;
+    }
 
-        footer a:hover{
-            color:yellow !important;
-        }
-    </style>
+    .notice-message {
+      color: white;
+      font-size: 14px;
+    }
 
+    @media screen and (max-width: 576px) {
+      #row.notice-bar {
+        min-height: 75px;
+        padding: 10px;
+      }
+
+      .notice-title {
+        font-size: 14px;
+      }
+
+      .notice-message {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- ================= HEADER ================= -->
-
+<!-- NAVBAR -->
 <nav class="navbar navbar-expand-sm bg-info navbar-dark">
+  <div class="container-fluid">
 
-    <div class="container-fluid">
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+    </nav>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbar">
-            <span class="navbar-toggler-icon"></span>
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#collapsibleNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      <ul class="navbar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="index.html">
+            Home<i class="fa-solid fa-house-chimney"></i>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="product.html">product</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="aboutus.html">
+            About us <i class="fa-solid fa-address-card"></i>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="service.html">Services</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="contact.html">
+            Contact Us<i class="fa-solid fa-address-book"></i>
+          </a>
+        </li>
+
+        <button type="button" class="btn btn-primary"
+          data-bs-toggle="modal" data-bs-target="#myModal">
+          Login<i class="fa-solid fa-right-to-bracket"></i>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbar">
-
-            <ul class="navbar-nav">
-
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="#">
-                        Home <i class="fa-solid fa-house"></i>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="#">
-                        Product
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="#">
-                        About Us
-                        <i class="fa-solid fa-address-card"></i>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="#">
-                        Services
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="#">
-                        Contact Us
-                        <i class="fa-solid fa-address-book"></i>
-                    </a>
-                </li>
-
-            </ul>
-
-            <button class="btn btn-primary ms-auto"
-                    data-bs-toggle="modal"
-                    data-bs-target="#loginModal">
-                Login
-                <i class="fa-solid fa-right-to-bracket"></i>
-            </button>
-
-        </div>
-
+      </ul>
     </div>
-
+  </div>
 </nav>
 
-<!-- ================= LOGIN MODAL ================= -->
+<!-- LOGIN MODAL -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
 
-<div class="modal fade" id="loginModal">
+      <div class="modal-header">
+        <h4 class="modal-title">
+          sign in <i class="fa-solid fa-user-plus"></i>
+        </h4>
+        <button type="button" class="btn-close"
+          data-bs-dismiss="modal"></button>
+      </div>
 
-    <div class="modal-dialog">
+      <div class="modal-body">
+        <div class="col-sm-6">
 
-        <div class="modal-content">
+          <form action="/action_page.php">
 
-            <div class="modal-header">
-                <h4>Sign In</h4>
-
-                <button class="btn-close"
-                        data-bs-dismiss="modal"></button>
+            <div class="mb-3 mt-3">
+              <label for="email" class="form-label">Email:</label>
+              <input type="email" class="form-control" id="email"
+                placeholder="Enter email" name="email">
             </div>
 
-            <div class="modal-body">
-
-                <form>
-
-                    <div class="mb-3">
-                        <label>Email</label>
-                        <input type="email"
-                               class="form-control"
-                               placeholder="Enter Email">
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Password</label>
-                        <input type="password"
-                               class="form-control"
-                               placeholder="Enter Password">
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Mobile Number</label>
-                        <input type="text"
-                               class="form-control"
-                               placeholder="Enter Mobile Number">
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Address</label>
-                        <input type="text"
-                               class="form-control"
-                               placeholder="Enter Address">
-                    </div>
-
-                    <div class="form-check">
-                        <input type="checkbox"
-                               class="form-check-input">
-
-                        <label class="form-check-label">
-                            Remember Me
-                        </label>
-                    </div>
-
-                </form>
-
+            <div class="mb-3">
+              <label for="pwd" class="form-label">Password:</label>
+              <input type="password" class="form-control" id="pwd"
+                placeholder="Enter password" name="pswd">
             </div>
 
-            <div class="modal-footer">
-
-                <button class="btn btn-danger"
-                        data-bs-dismiss="modal">
-                    Submit
-                </button>
-
+            <div class="mb-3 mt-3">
+              <label for="mobile" class="form-label">Mobile Number:</label>
+              <input type="email" class="form-control" id="mobile"
+                placeholder="Enter Mobile Number" name="mobile">
             </div>
+
+            <div class="mb-3 mt-3">
+              <label for="address" class="form-label">Address</label>
+              <input type="email" class="form-control" id="address"
+                placeholder="Enter Address" name="address">
+            </div>
+
+            <div class="form-check mb-3">
+              <label class="form-check-label">
+                <input class="form-check-input" type="checkbox"
+                  name="remember"> Remember me
+              </label>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger"
+          data-bs-dismiss="modal">Sumbit</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- HOMEPAGE NOTICE BAR -->
+<div class="row notice-bar" id="row">
+  <div class="notice-content">
+
+    <span class="notice-title">
+      <i class="fa-solid fa-bolt"></i>
+      WELCOME TO ELECTRO VERSE
+      <i class="fa-solid fa-bolt"></i>
+    </span>
+
+    <span class="notice-message">
+      Explore the latest electronics and technology at great prices!
+    </span>
+
+  </div>
+</div>
+
+<!-- FIRST AND SECOND CAROUSEL -->
+<div class="row">
+
+  <div class="col-sm-6">
+    <div class="container-mt3">
+
+      <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#demo"
+            data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#demo"
+            data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#demo"
+            data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#demo"
+            data-bs-slide-to="3"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <img src="image/1.jpg" alt="Los Angeles"
+              class="d-block" style="width:100%">
+          </div>
+
+          <div class="carousel-item">
+            <img src="image/2.jpg" alt="Chicago"
+              class="d-block" style="width:100%">
+          </div>
+
+          <div class="carousel-item">
+            <img src="image/3.jpg" alt="New York"
+              class="d-block" style="width:100%">
+          </div>
+
+          <div class="carousel-item">
+            <img src="image/4.jpg" alt="Los Angeles"
+              class="d-block" style="width:100%">
+          </div>
 
         </div>
 
+        <button class="carousel-control-prev" type="button"
+          data-bs-target="#demo" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+          data-bs-target="#demo" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
     </div>
+  </div>
+
+  <div class="col-sm-6">
+    <div class="container-mt3">
+
+      <div id="img" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#img"
+            data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#img"
+            data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#img"
+            data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#img"
+            data-bs-slide-to="3"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <img src="image/38.jpg" alt="Los Angeles"
+              class="d-block" style="width:100%">
+          </div>
+
+          <div class="carousel-item">
+            <img src="image/39.jpg" alt="Chicago"
+              class="d-block" style="width:100%">
+          </div>
+
+          <div class="carousel-item">
+            <img src="image/40.jpg" alt="New York"
+              class="d-block" style="width:100%">
+          </div>
+
+          <div class="carousel-item">
+            <img src="image/41.jpg" alt="Los Angeles"
+              class="d-block" style="width:100%">
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+          data-bs-target="#img" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+          data-bs-target="#img" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
 
 </div>
 
-<!-- ================= CONTENT ================= -->
+<!-- FOOTER -->
+<footer class="footer mt-5 bg-dark text-white">
 
-<main>
+  <div class="container">
+    <div class="row">
 
-    <div class="container text-center mt-5">
+      <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Electro Verse</h5>
+        <p>
+          Near Sandipani temple,Airport,Porbandar,360575,Gujrat,India.
+        </p>
+      </div>
 
-        <h1>Electro Verse Website</h1>
+      <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="home.html" class="text-white">Home</a></li>
+          <li><a href="product.html" class="text-white">Product</a></li>
+          <li><a href="aboutus.html" class="text-white">about Us</a></li>
+          <li><a href="contact.html" class="text-white">Contact Us</a></li>
+        </ul>
+      </div>
 
-        <p>This space represents the main content of the webpage.</p>
+      <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Contact Us</h5>
+        <p><b>Email: kanakiavedika0@gmail.com</b></p>
+        <p><b>Phone: +91 9016504447</b></p>
 
-    </div>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/">
+            <i class="fab fa-facebook-f ml-2 text-warning"></i>
+          </a>
 
-</main>
+          <a href="https://www.twitter.com/">
+            <i class="fab fa-twitter ml-2 text-warning"></i>
+          </a>
 
-<!-- ================= FOOTER ================= -->
+          <a href="https://www.instagram.com/">
+            <i class="fab fa-instagram ml-2 text-warning"></i>
+          </a>
 
-<footer class="bg-dark text-white">
+          <a href="https://www.linkedin-in.com/">
+            <i class="fab fa-linkedin-in ml-2 text-warning"></i>
+          </a>
 
-    <div class="container py-4">
-
-        <div class="row">
-
-            <div class="col-md-4">
-
-                <h4>ELECTRO VERSE</h4>
-
-                <p>
-                    Near Sandipani Temple,<br>
-                    Airport,<br>
-                    Porbandar,<br>
-                    Gujarat - 360575,<br>
-                    India.
-                </p>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <h4>QUICK LINKS</h4>
-
-                <p><a href="#" class="text-white">Home</a></p>
-                <p><a href="#" class="text-white">Product</a></p>
-                <p><a href="#" class="text-white">About Us</a></p>
-                <p><a href="#" class="text-white">Contact Us</a></p>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <h4>CONTACT US</h4>
-
-                <p><strong>Email:</strong> vaidikakanakia@gmail.com</p>
-
-                <p><strong>Phone:</strong> +91 9016504447</p>
-
-                <a href="#" class="text-warning me-3">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-
-                <a href="#" class="text-warning me-3">
-                    <i class="fab fa-twitter"></i>
-                </a>
-
-                <a href="#" class="text-warning me-3">
-                    <i class="fab fa-instagram"></i>
-                </a>
-
-                <a href="#" class="text-warning me-3">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-
-                <a href="#" class="text-warning">
-                    <i class="fab fa-youtube"></i>
-                </a>
-
-            </div>
-
+          <a href="https://www.youtube.com/channel/">
+            <i class="fa-brands fa-youtube text-warning"></i>
+          </a>
         </div>
+      </div>
 
     </div>
+  </div>
 
-    <div class="bg-secondary text-center py-2">
-
-        © 2007–2024 Electro Verse.com, Inc. or its affiliates
-
-    </div>
+  <div class="text-center py-1 bg-secondary">
+    <small>
+      © 2007-2024, electro verse.com, Inc. or its affiliates
+    </small>
+  </div>
 
 </footer>
 

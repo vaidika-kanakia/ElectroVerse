@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Electro Verse</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href=" https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel=" stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<style>
+  /* Electro Verse product cards - simple purple theme */
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: #F7F7FC;
+  }
+
+  /* Three equal columns on desktop; Bootstrap stacks them on small screens */
+  .row > .col-sm-4 {
+    display: flex;
+    align-items: stretch;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .row > .col-sm-4 > .container {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 16px !important;
+    margin-bottom: 16px;
+  }
+
+  .card#product {
+    width: 100% !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #DED9F5 !important;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 2px 7px rgba(41, 32, 74, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card#product:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(41, 32, 74, 0.13);
+  }
+
+  .card#product .card-img-top {
+    width: 100% !important;
+    height: 220px !important;
+    padding: 12px;
+    object-fit: contain;
+    object-position: center;
+    background: #FFFFFF;
+  }
+
+  .card#product .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 16px;
+  }
+
+  .card#product .card-title {
+    color: #29204A;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .card#product .card-text {
+    flex: 1 1 auto;
+    line-height: 1.5;
+    color: #383447;
+    overflow-wrap: anywhere;
+  }
+
+  .card#product .btn-primary {
+    align-self: flex-start;
+    margin-top: 12px;
+    background-color: #7867FF;
+    border-color: #7867FF;
+    border-radius: 6px;
+    padding: 8px 18px;
+  }
+
+  .card#product .btn-primary:hover {
+    background-color: #29204A;
+    border-color: #29204A;
+  }
+
+  @media (max-width: 575.98px) {
+    .row > .col-sm-4 > .container {
+      margin-top: 10px !important;
+      margin-bottom: 10px;
+    }
+
+    .card#product .card-img-top {
+      height: 210px !important;
+    }
+  }
+
+
+  /* NAVBAR: match the Electro Verse homepage */
+  .navbar.bg-info {
+    background-color: #17142B !important;
+    padding: 12px 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .navbar .navbar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .navbar .nav-link,
+  .navbar .nav-link.text-dark {
+    color: #FFFFFF !important;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: .3s ease;
+  }
+  .navbar .nav-link:hover {
+    background-color: #29204A;
+    color: #28D7FF !important;
+  }
+  .navbar .navbar-nav > .btn-primary {
+    margin-left: auto;
+    background-color: #7867FF;
+    border: 1px solid #7867FF;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .navbar .navbar-nav > .btn-primary:hover {
+    background-color: #28D7FF;
+    border-color: #28D7FF;
+    color: #17142B;
+  }
+  .navbar-toggler { border-color: #28D7FF; }
+  .navbar-toggler:focus { box-shadow: none; }
+
+  /* FOOTER: match the homepage's three-column purple footer */
+  .footer.bg-dark {
+    background-color: #17142B !important;
+    color: #FFFFFF;
+    padding-top: 18px;
+  }
+  .footer h5 {
+    color: #28D7FF;
+    margin-bottom: 12px;
+  }
+  .footer p, .footer li { color: #FFFFFF; }
+  .footer a {
+    color: #FFFFFF !important;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  .footer a:hover { color: #28D7FF !important; }
+  .footer .bg-secondary {
+    background-color: #29204A !important;
+    color: #FFFFFF;
+  }
+  .footer .social-icons a { margin-right: 10px; }
+
+  @media (max-width: 575px) {
+    .navbar { padding: 8px 12px; }
+    .navbar .navbar-nav {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .navbar .navbar-nav > .btn-primary { margin-left: 0; margin-top: 8px; }
+  }
+
+</style>
+<body>
+  
+
+
+  
+   
+<nav class="navbar navbar-expand-sm bg-info navbar-dark ">
+  
+  <div class="container-fluid ">
+    
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+       
+    </nav>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link text-dark " href="index.html"> Home<i class="fa-solid fa-house-chimney"></i> </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link  text-dark " href="product.html">product</a>
+        </li>
+        
+        
+          
+          
+          
+          <li class="nav-item">
+            <a class="nav-link   text-dark  " href="aboutus.html">About us <i class="fa-solid fa-address-card"></i></a>
+          </li>   
+          <li class="nav-item">
+            <a class="nav-link  text-dark " href="service.html">Services</a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link  text-dark " href="contact.html">Contact Us<i class="fa-solid fa-address-book"></i></a>
+          </li>
+           
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+            Login<i class="fa-solid fa-right-to-bracket"></i>
+          </button>
+        </div>
+      </ul>
+      <!-- The Modal -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">sign  in <i class="fa-solid fa-user-plus"></i></h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <div class="col-sm-6">
+          
+          <p><form action="/action_page.php">
+              <div class="mb-3 mt-3">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" name="email">
+              </div>
+              <div class="mb-3">
+                <label for="pwd" class="form-label">Password:</label>
+                <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pswd">
+              </div>
+              <div class="mb-3 mt-3">
+                  <label for="email" class="form-label">Mobile Number:</label>
+                  <input type="email" class="form-control" id="email" placeholder="Enter Mobile Number" name="email">
+                </div>
+                <div class="mb-3 mt-3">
+                  <label for="email" class="form-label">Address</label>
+                  <input type="email" class="form-control" id="email" placeholder="Enter Address" name="email">
+                </div>
+              <div class="form-check mb-3">
+                <label class="form-check-label">
+                  <input class="form-check-input" type="checkbox" name="remember"> Remember me
+                </label>
+              </div>
+              
+            </form></p>
+          
+        </div>
+      </div>
+
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Sumbit</button>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</nav>
+
+
+<div class="row">
+ 
+  <div class="col-sm-4">
+    <div class="container mt-3">
+        
+      <div class="card" style="width:400px" id="product">
+        <img class="card-img-top" src="image/5.jpg" alt="Card image" style="width:100%;  height: 600px;">
+        
+        <div class="card-body">
+          <h4 class="card-title">₹1,11,490</h4>
+          <p class="card-text"><b>Samsung 633 L, 3 Star, Frost Free, Double Door, Convertible 5-in-1 Digital Inverter, Side By Side Refrigerator with AI, WiFi & Water & Ice Dispenser <br>(RS78CG8543S9HL, Silver, Refined Inox, 2024 Model)
+            <br>
+            <b>4.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star-half text-warning"></i>
+          </b></p>
+          <a href="#" class="btn btn-primary">See Profile</a>
+        </div>
+      </div>
+  </div>
+</div>
+
+
+<div class="col-sm-4">
+  <div class="container mt-3">
+    
+    <div class="card" style="width:400px" id="product"  id="product">
+      <img class="card-img-top" src="image/6.jpg" alt="Card image" style="width:100%;height: 650px;">
+      <div class="card-body">
+        <h4 class="card-title">₹60,880</h4>
+        <p class="card-text"><b>Godrej 564 L Multi Air Flow System, With Advanced Controls Frost Free Side-By-Side Refrigerator <br>(RS EONVELVET 579 RFD GL BK, Glass Black) 
+          <br>
+          <b>4</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          </b></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+</div>
+</div>
+<div class="col-sm-4">
+  <div class="container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/7.jpg" alt="Card image" style="width:100%;  height: 625px;">
+      <div class="card-body">
+        <h4 class="card-title">₹81,990</h4>
+        <p class="card-text"><b>Samsung 653 L, 3 Star, Frost Free, Double Door, Convertible 5-in-1 Digital Inverter, Side By Side AI Enabled Smart Refrigerator with WiFi<br> (RS76CG8003S9HL, Silver, Refined Inox, 2024 Model)
+          <br>
+          <b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></b></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+</div>
+</div>
+
+
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+  <div class="container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/8.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹32,989</h4>
+        <p class="card-text"><b>LG 108 cm (43 inches) 4K Ultra HD Smart LED TV 43UR7500PSC (Dark Iron Gray)
+          <br>
+          <b>4</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+         </b></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+</div>
+</div>
+
+
+
+
+  <div class="col-sm-4">
+    <div class="container mt-3">
+      
+      <div class="card" style="width:400px" id="product">
+        <img class="card-img-top" src="image/9.jpeg" alt="Card image" style="width:100%;  height: 345px;">
+        <div class="card-body">
+          <h4 class="card-title">₹12,999</h4>
+          <p class="card-text"><b>Redmi 80 cm (32 inches) F Series HD Ready Smart LED Fire TV L32R8-FVIN (Black)</b>
+            <BR>
+            <b>4.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star-half text-warning"></i></p>
+          <a href="#" class="btn btn-primary">See Profile</a>
+        </div>
+      </div>
+  </div>
+</div>
+
+
+<div class="col-sm-4">
+  <div class="container mt-3">
+   
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/10.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title"> ₹57,990</h4>
+        <p class="card-text"><b>Sony Bravia 139 cm (55 inches) 4K Ultra HD Smart LED Google TV KD-55X74L (Black)</b>
+        <br>
+          <b>3.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+</div>
+</div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/11.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹1,29,999</h4>
+        <p class="card-text"><b>Samsung Galaxy S24 Ultra 5G AI Smartphone <br>(Titanium Gray, 12GB, 256GB Storage)</b>
+        <br>
+        <b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i>
+        </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/12.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹1,51,700</h4>
+        <p class="card-text"><b>Apple iPhone 15 Pro Max (256 GB) - Black Titanium</b>
+        <br>
+        <b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i>
+        </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/13.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹39,999</h4>
+        <p class="card-text"><b>OnePlus 12R (Iron Gray, 8GB RAM, 128GB Storage)</b>
+        <br>
+        <b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i>
+        </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/14.jpg" alt="Card image" style="width:100%;height: 500px;">
+      <div class="card-body">
+        <h4 class="card-title">₹28,990</h4>
+        <p class="card-text"><b>LG 7 Kg 5 Star Inverter Touch panel Fully-Automatic Front Load Washing Machine with In-Built Heater<br> (FHM1207SDM, Middle Black, Steam for Hygiene Wash)</b>
+          <br>
+          <b>4</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+           
+        </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/15.jpg" alt="Card image" style="width:100%;height: 525px;">
+      <div class="card-body">
+        <h4 class="card-title">₹19,490</h4>
+        <p class="card-text"><b>Samsung 8 kg, 5 star, Eco Bubble Tech, Digital Inverter Motor, Soft Closing Door, Fully-Automatic Top Load Washing Machine <br>(WA80BG4441BGTL, Light Gray)</b>
+          <br>
+          <b>4.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/16.jpg" alt="Card image" style="width:100%;height: 500px;">
+      <div class="card-body">
+        <h4 class="card-title">₹39,490</h4>
+        <p class="card-text"><b>Whirlpool 9 Kg Ozone Technology 5 Star Inverter Front Load Fully Automatic Washing Machine with In-Built Heater<br> (XO9012BYM52E, Midnight Grey, 100+ Tough Stains, 1200 RPM, 2024 Model)</b>
+          <br>
+          <b>4.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/17.jpg" alt="Card image" style="width:100%;height: 360px;">
+      <div class="card-body">
+        <h4 class="card-title">₹26,990</h4>
+        <p class="card-text"><b>Wzatco Alpha 2 Max (Dark Edition) Ultra Bright 1000 ANSI, Native 1080P Fully Automatic 4K HDR, (Intelligent OA + Screen Fit), HDMI ARC, Android 9, BT 5.1, WiFi 6, Dolby</b>
+          <br>
+          <b>4.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/18.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹26,990</h4>
+        <p class="card-text"><b>WANBO X5 Full HD Native 1080P 4K HDR, 1100 ANSI | Projector for Home Android 9.0 Quad Core CPU (1GB +16GB) | Fully Automatic | 10W Speaker | WiFi 6, Dual BT (in-Out) | HDMI ARC | Outdoor Cinema</b>
+          <br>
+          <b>3.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            
+            <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/19.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹7,499</h4>
+        <p class="card-text"><b>Lifelong LightBeam Android Smart Home Projector, 720p HD with 4K, 2500 Lumen Brightness, Rotatable & Compact Design, Inbuilt Speaker with Netflix, Prime, YT etc, WiFi, BT, 100" Max Display (White)</b>
+          <br>
+          <b>4.5</b>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star text-warning"></i>
+            <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/20.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹70,999
+        </h4>
+        <p class="card-text"><b>dreame L10s Ultra Robot Vacuum Cleaner Washer with Self-Cleaning Base Station (Dust Drain, Automatic Cleaning), Multi-Floor Mapping, AI Obstacle Detection 3D, 5300Pa Suction Power, WiFi/APP/Alexa</b>
+          
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+   
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/21.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹29,900</h4>
+        <p class="card-text"><b>Tineco S5 Combo Cordless Vacuum Cleaner, Wet & Dry Automatic Floor Washer & Handheld Cordless Vacuum for all Corners of Home, with LCD Display, Smart App & Voice Control (S5 Combo)</b>
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/22.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title"> ₹6,399</h4>
+        <p class="card-text"><b>Eureka Forbes SuperVac 1600 Watts Powerful Suction,bagless Vacuum Cleaner with cyclonic Technology,7 Accessories,1 Year Warranty,Compact,Lightweight & Easy to use (Red) 1 liter HEPA Filter 1 piece</b>
+          
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+     
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/23.jpg" alt="Card image" style="width:100%;height: 360px;">
+      <div class="card-body">
+        <h4 class="card-title">₹3,79,990</h4>
+        <p class="card-text"><b>Apple 2023 MacBook Pro (16-inch, M3 Max chip with 16-core CPU and 40-core GPU, 48GB Unified Memory, 1TB) - Space Black</b>
+        <br><b>4.5</b>
+        <i class="fa fa-star text-warning"></i>
+        <i class="fa fa-star text-warning"></i>
+        <i class="fa fa-star text-warning"></i>
+        <i class="fa fa-star text-warning"></i>
+        <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/24.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹25,990</h4>
+        <p class="card-text"><b>Lenovo IdeaPad Slim 1 Intel Core Celeron N4020 14" HD Thin and Light Laptop (8GB/512GB SSD/Windows 11 Home/Office 21/1Yr Warranty/Cloud Grey/1.3Kg), 82V6009LIN</b>
+          
+          <br><b>4</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/25.jpg" alt="Card image" style="width:100%;height: 345px;">
+      <div class="card-body">
+        <h4 class="card-title">₹1,07,990</h4>
+        <p class="card-text"><b>Lenovo IdeaPad Pro 5 Intel Evo Core Ultra 9 185H Built-in AI 14" (35.56cm) 2.8K-OLED 400Nits 120Hz Laptop (32GB/1TB SSD/Win11/Office 21/FHD+IR Camera/Alexa/3 Mon Game Pass/Grey/1.4Kg), 83D2001GIN</b>
+          
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/26.jpg" alt="Card image" style="width:100%;height: 425px;">
+      <div class="card-body">
+        <h4 class="card-title">₹10,999</h4>
+        <p class="card-text"><b>JBL Flip 6 Wireless Portable Bluetooth Speaker Pro Sound, Upto 12 Hours Playtime, IP67 Water & Dustproof, PartyBoost & Personalization App (without Mic, Black)</b>
+        
+         <br> <b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/27.jpg" alt="Card image" style="width:100%;height: 450px;">
+      <div class="card-body">
+        <h4 class="card-title">₹5,499</h4>
+        <p class="card-text"><b>Amazon Echo Dot (5th Gen) | Smart speaker with Bigger sound, Motion Detection, Temperature Sensor, Alexa and Bluetooth| Blue</b>
+        <br>
+          <b>4</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/28.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹6,999</h4>
+        <p class="card-text"><b>boAt Newly Launched Stone Lumos 60W Bluetooth Speaker w/ 7 LED Projection Modes, Hearables App Support, Dual EQs, Up to 9hrs of Playtime, TWS Feature, Built-in Mic, BT v5.3(Midnight Black)</b>
+          
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/29.jpg" alt="Card image" style="width:100%;height: 200px;">
+      <div class="card-body">
+        <h4 class="card-title"> ₹40,990</h4>
+        <p class="card-text"><b>Lloyd 1.5 Ton 5 Star Inverter Split AC (5 in 1 Convertible, Anti Corrosion Coating, Copper, PM 2.5 Filter, 2024 Model, White with Chrome Deco Strip, GLS18I5FWBEW)</b>
+         
+         <br> <b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/30.jpg" alt="Card image" style="width:100%;height: 200px;">
+      <div class="card-body">
+        <h4 class="card-title">₹36,490</h4>
+        <p class="card-text"><b>Samsung 1.5 Ton 3 Star Wi-fi Enabled, Inverter Split AC (Copper, Convertible 5-in-1 Cooling Mode, Anti-bacterial Filter, 2024 Model AR18CY3YAWK White)</b>
+          
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/31.jpg" alt="Card image" style="width:100%;height: 200px;">
+      <div class="card-body">
+        <h4 class="card-title"> ₹30,990</h4>
+        <p class="card-text"><b>Voltas 1 ton 3 Star Inverter Split AC (Copper, 4-in-1 Adjustable Mode, Anti-dust Filter, 2024 Model, 123V CAE, White)</b>
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/32.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹1,299</h4>
+        <p class="card-text"><b>Boult Audio Z40 Gaming in Ear Earbuds with 60H Playtime, Dual Device Pairing, Built-in App Support, 40ms Ultra Low Latency, Quad Mic ENC, RGB LEDs, Bluetooth 5.4, IPX5 Ear buds TWS (Black Moss)</b>
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+   
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/33.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹1,999</h4>
+        <p class="card-text"><b>Mivi SuperPods Dueto [Just launched], True Wireless Earbuds, Dual Drivers, 13mm Woofer, 6mm Tweeter, 3D Soundstage, 50H Playtime, AI-ENC, BT v5.3, Type C Charger, Made in India earbud</b>
+          <br><b>4</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+         </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/34.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title">₹2,699</h4>
+        <p class="card-text"><b>Redmi Buds 5 Bluetooth TWS Earbuds, Up to 46dB Hybrid Noise Cancellation, Quad Mic with AI Call Enhancement, 10mins charge for 4Hours life, Up to 38Hrs Playback| Fusion Purple</b>
+          <br><b>3</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+<div class="row">
+  <div class="col-sm-4">
+    <div class=" container mt-3">
+      
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/35.jpg" alt="Card image" style="width:100%;height: 400px;">
+      <div class="card-body">
+        <h4 class="card-title"> ₹2,199</h4>
+        <p class="card-text"><b>AUSHA GoPlus Cam Pro 4K Action Camera | WiFi | Wide-Angle Lens | 30m Underwater Waterproof Vlogging Camera | with Complete Accessories Kit for YouTube Vlog, Bike Helmet Motovlogging & Travel</b>
+          <br><b>4</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          </p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+   
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/36.jpg" alt="Card image" style="width:100%;height: 375px;">
+      <div class="card-body">
+        <h4 class="card-title">₹61,489</h4>
+        <p class="card-text"><b>Sony Alpha ZV-E10L 24.2 Mega Pixel Interchangeable-Lens Mirrorless vlog Optical zoom Camera with 16-50mm Lens,for Creators(APS-C Sensor,Advanced Autofocus,Clear Audio,4K Movie Recording)-Black,Compact</b>
+          <br><b>5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+
+    <div class="col-sm-4">
+      <div class=" container mt-3">
+    
+    <div class="card" style="width:400px" id="product">
+      <img class="card-img-top" src="image/37.jpg" alt="Card image" style="width:100%;height: 425px;">
+      <div class="card-body">
+        <h4 class="card-title">₹15,999</h4>
+        <p class="card-text"><b>LEQTRONIQ Digital Camera 4K Vlogging Camera 64MP Mirrorless Cameras for Photography with Dual Camera, WiFi, 52mm Fixed Lens, 4.0" Touch Screen, 32GB SD Card & Camera Bag - Black</b>
+          <br><b>4.5</b>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star text-warning"></i>
+          <i class="fa fa-star-half text-warning"></i></p>
+        <a href="#" class="btn btn-primary">See Profile</a>
+      </div>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+
+ <footer class="footer mt-5 bg-dark text-white">
+      <div class="container">
+          <div class="row">
+              <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                  <h5 class="text-uppercase">Electro Verse</h5>
+                  <p>Near Sandipani temple,Airport,Porbandar,360575,Gujrat ,India.</p>
+              </div>
+              <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                  <h5 class="text-uppercase">Quick Links</h5>
+                  <ul class="list-unstyled">
+                      <li><a href="home.html" class="text-white">Home</a></li>
+                      <li><a href="product.html" class="text-white">Product</a></li>
+                      <li><a href="aboutus.html" class="text-white">about Us</a></li>
+                      <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                  </ul>
+              </div>
+              <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                  <h5 class="text-uppercase">Contact Us</h5>
+                  <p><b>Email: kanakiavedika0@gmail.com</b></p>
+                  <p><b>Phone: +91 9016504447</b> </p>
+                  <div class="social-icons">
+                      <a href="https://www.facebook.com/"><i class="fab fa-facebook-f ml-2 text-warning"></i></a>
+                      <a href="https://www.twitter.com/"><i class="fab fa-twitter ml-2 text-warning"></i></a>
+                      <a href="https://www.instagram.com/"><i class="fab fa-instagram ml-2 text-warning"></i></a>
+                      <a href="https://www.linkedin-in.com/"><i class="fab fa-linkedin-in ml-2 text-warning"></i></a>
+                      <a href="https://www.youtube.com/channel/"><i class="fa-brands fa-youtubetext-warning"></i></a>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="text-center py-1 bg-secondary">
+          <small> © 2007-2024, electro verse.com, Inc. or its affiliates</small>
+      </div>
+  </footer>
+
+
+        </body>
+        </html>
