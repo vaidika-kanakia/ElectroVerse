@@ -1,6 +1,6 @@
 
 /* =========================================
-   ELECTRO VERSE - SIMPLE WEBSITE DESIGN
+   ELECTRO VERSE - WEBSITE DESIGN
    ========================================= */
 
 :root {
@@ -26,33 +26,29 @@ body {
 }
 
 /* =========================================
-   NAVBAR - FIXED SAME SIZE ON ALL PAGES
+   NAVBAR
    ========================================= */
 
 .navbar {
     background-color: var(--dark-purple) !important;
-    padding: 8px 35px !important;
+    padding: 8px 25px !important;
     min-height: 66px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.navbar .container-fluid {
     display: flex;
     align-items: center;
 }
 
-/* Navbar container */
-.navbar > .container-fluid {
-    display: flex;
-    align-items: center;
-}
-
-/* Navbar collapse */
 .navbar .collapse.navbar-collapse {
     width: 100%;
     align-items: center;
 }
 
-/* Navigation links */
+/* NAVIGATION LINKS */
 .navbar .navbar-nav {
-    width: auto;
+    width: auto !important;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -60,57 +56,63 @@ body {
     margin-bottom: 0;
 }
 
-/* Individual links */
 .navbar .nav-link,
 .navbar .nav-link.text-dark {
     color: white !important;
     padding: 10px 14px;
     border-radius: 6px;
     font-size: 15px;
+    white-space: nowrap;
     transition: 0.3s ease;
 }
 
-/* Hover effect */
 .navbar .nav-link:hover {
     background-color: var(--purple);
     color: var(--cyan) !important;
 }
 
-/* =========================================
-   LOGIN BUTTON - CORRECTED SIZE
-   ========================================= */
-
-.navbar .login-button,
-.navbar .btn-primary {
+/* LOGIN BUTTON */
+.navbar .login-button {
     margin-left: auto !important;
     background-color: var(--main-purple) !important;
-    border: none !important;
     color: white !important;
-    padding: 8px 14px !important;
-    height: 40px;
-    min-height: 40px;
+    border: none !important;
     border-radius: 7px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.5;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+
+    width: auto !important;
+    min-width: 82px;
+    height: 40px;
+
+    padding: 8px 13px !important;
+    font-size: 15px !important;
+    font-weight: 600;
+
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+
     gap: 5px;
-    white-space: nowrap;
+    white-space: nowrap !important;
     flex-shrink: 0;
+    line-height: 1;
     cursor: pointer;
     transition: 0.3s ease;
 }
 
-/* Login hover */
-.navbar .login-button:hover,
-.navbar .btn-primary:hover {
+.navbar .login-button i {
+    display: inline-block !important;
+    font-size: 15px;
+    margin: 0 !important;
+    line-height: 1;
+}
+
+.navbar .login-button:hover {
     background-color: var(--cyan) !important;
     color: var(--dark-purple) !important;
 }
 
-/* Navbar toggler */
+/* NAVBAR TOGGLER */
 .navbar-toggler {
     border: 1px solid var(--cyan);
 }
@@ -130,7 +132,6 @@ body {
     box-shadow: 0 8px 30px rgba(0,0,0,0.2);
 }
 
-/* Modal heading */
 #myModal .modal-header {
     background-color: var(--dark-purple);
     color: white;
@@ -143,31 +144,26 @@ body {
     font-size: 22px;
 }
 
-/* Close button */
 #myModal .btn-close {
     filter: invert(1);
 }
 
-/* Modal body */
 #myModal .modal-body {
-    background-color: #FFFFFF;
+    background-color: white;
     padding: 22px;
 }
 
-/* Make form full width */
 #myModal .modal-body .col-sm-6 {
     width: 100%;
     max-width: 100%;
     flex: 0 0 100%;
 }
 
-/* Form labels */
 #myModal .form-label {
     color: var(--purple);
     font-weight: 500;
 }
 
-/* Input fields */
 #myModal .form-control {
     width: 100%;
     border: 1px solid #D8D2EF;
@@ -175,26 +171,22 @@ body {
     padding: 10px 12px;
 }
 
-/* Input focus */
 #myModal .form-control:focus {
     border-color: var(--main-purple);
     box-shadow: 0 0 0 0.15rem rgba(120,103,255,0.2);
 }
 
-/* Remember me */
 #myModal .form-check-input:checked {
     background-color: var(--main-purple);
     border-color: var(--main-purple);
 }
 
-/* Modal footer */
 #myModal .modal-footer {
-    background-color: #F7F7FC;
+    background-color: var(--light-bg);
     padding: 14px 22px;
     border-top: 1px solid #E8E4F5;
 }
 
-/* Submit button */
 #myModal .modal-footer .btn-danger {
     background-color: var(--main-purple);
     border-color: var(--main-purple);
@@ -203,7 +195,6 @@ body {
     padding: 9px 22px;
 }
 
-/* Submit hover */
 #myModal .modal-footer .btn-danger:hover {
     background-color: var(--purple);
     border-color: var(--purple);
@@ -340,13 +331,13 @@ body {
     }
 
     .navbar .navbar-nav {
+        width: 100% !important;
         flex-direction: column;
         align-items: flex-start;
         gap: 3px;
     }
 
-    .navbar .login-button,
-    .navbar .btn-primary {
+    .navbar .login-button {
         margin-left: 0 !important;
         margin-top: 10px;
     }
