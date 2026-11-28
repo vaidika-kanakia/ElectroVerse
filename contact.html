@@ -12,7 +12,7 @@
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Custom CSS -->
+    <!-- Your CSS -->
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -22,7 +22,7 @@
             background-color: #F7F7FC;
         }
 
-        /* Navbar */
+        /* NAVBAR */
         .navbar {
             background-color: #171329 !important;
             padding: 12px 35px;
@@ -37,18 +37,28 @@
             color: #28D7FF !important;
         }
 
-        .navbar .btn-primary {
+        /* LOGIN BUTTON - SAME AS SERVICES PAGE */
+        .login-button {
             background-color: #7867FF;
+            color: white;
             border: none;
-            padding: 12px 25px;
+            border-radius: 7px;
+            padding: 12px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
         }
 
-        .navbar .btn-primary:hover {
-            background-color: #28D7FF;
-            color: #171329;
+        .login-button:hover {
+            background-color: #6553E8;
+            color: white;
         }
 
-        /* Contact Banner */
+        /* CONTACT BANNER */
         .contact-banner {
             background: #29204A;
             color: white;
@@ -66,7 +76,7 @@
             margin-bottom: 0;
         }
 
-        /* Contact Section */
+        /* CONTACT SECTION */
         .contact-section {
             padding-top: 45px;
             padding-bottom: 45px;
@@ -87,6 +97,7 @@
             margin-bottom: 22px;
         }
 
+        /* INFORMATION ITEMS */
         .info-item {
             display: flex;
             align-items: flex-start;
@@ -115,7 +126,7 @@
             color: #29204A;
         }
 
-        /* Contact Form */
+        /* FORM */
         .contact-card .form-label {
             color: #29204A;
             font-weight: 600;
@@ -146,7 +157,7 @@
             color: white;
         }
 
-        /* Google Map */
+        /* MAP */
         .map-section {
             margin-bottom: 45px;
         }
@@ -164,7 +175,7 @@
             border-radius: 12px;
         }
 
-        /* Footer */
+        /* FOOTER */
         .footer {
             padding-top: 30px;
         }
@@ -182,7 +193,7 @@
             font-size: 20px;
         }
 
-        /* Mobile Responsive */
+        /* MOBILE RESPONSIVE */
         @media (max-width: 576px) {
             .contact-banner {
                 padding: 40px 15px;
@@ -204,6 +215,10 @@
             .navbar {
                 padding: 12px 15px;
             }
+
+            .login-button {
+                margin-top: 10px;
+            }
         }
     </style>
 </head>
@@ -212,6 +227,7 @@
 
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-sm navbar-dark">
+
     <div class="container-fluid">
 
         <button class="navbar-toggler" type="button"
@@ -222,6 +238,7 @@
             aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
         <div class="collapse navbar-collapse" id="collapsibleNavbar">
@@ -235,7 +252,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="product.html">Product</a>
+                    <a class="nav-link" href="product.html">
+                        product
+                    </a>
                 </li>
 
                 <li class="nav-item">
@@ -245,7 +264,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="service.html">Services</a>
+                    <a class="nav-link" href="service.html">
+                        Services
+                    </a>
                 </li>
 
                 <li class="nav-item">
@@ -256,9 +277,11 @@
 
             </ul>
 
-            <!-- FIXED LOGIN BUTTON -->
-            <button type="button" id="loginBtn"
-                class="btn btn-primary ms-sm-auto mt-2 mt-sm-0">
+            <!-- LOGIN BUTTON -->
+            <button type="button"
+                class="login-button ms-sm-auto"
+                data-bs-toggle="modal"
+                data-bs-target="#myModal">
 
                 Login <i class="fa-solid fa-right-to-bracket"></i>
 
@@ -285,7 +308,8 @@
                     Sign In <i class="fa-solid fa-user-plus"></i>
                 </h4>
 
-                <button type="button" class="btn-close"
+                <button type="button"
+                    class="btn-close"
                     data-bs-dismiss="modal"
                     aria-label="Close">
                 </button>
@@ -346,7 +370,7 @@
                             required>
                     </div>
 
-                    <div class="form-check">
+                    <div class="form-check mb-3">
                         <input class="form-check-input"
                             type="checkbox"
                             id="remember">
@@ -356,14 +380,13 @@
                         </label>
                     </div>
 
-                    <button type="submit" class="btn btn-primary mt-3">
+                    <button type="submit" class="btn btn-primary">
                         Submit
                     </button>
 
                 </form>
 
             </div>
-
         </div>
     </div>
 </div>
@@ -451,14 +474,14 @@
         </div>
 
 
-        <!-- ORDER CART -->
+        <!-- ORDER CART FORM -->
         <div class="col-lg-7 col-md-6">
 
             <div class="contact-card">
 
                 <h3>Order Cart</h3>
 
-                <form action="/action_page.php" method="post">
+                <form id="orderForm">
 
                     <div class="mb-3">
 
@@ -529,7 +552,8 @@
                             id="rememberOrder"
                             name="remember">
 
-                        <label class="form-check-label" for="rememberOrder">
+                        <label class="form-check-label"
+                            for="rememberOrder">
                             Remember me
                         </label>
 
@@ -632,7 +656,7 @@
                     </a>
 
                     <a href="https://www.youtube.com/">
-                        <i class="fa-brands fa-youtube text-warning"></i>
+                        <i class="fab fa-youtube text-warning"></i>
                     </a>
 
                 </div>
@@ -641,7 +665,6 @@
 
         </div>
     </div>
-
 
     <div class="text-center py-1 bg-secondary">
 
@@ -658,37 +681,41 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
-<!-- LOGIN BUTTON JAVASCRIPT FIX -->
+<!-- LOGIN AND FORM JAVASCRIPT -->
 <script>
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const loginButton = document.getElementById("loginBtn");
-
-    const modalElement = document.getElementById("myModal");
-
+    // Login Form
     const loginForm = document.getElementById("loginForm");
 
-    // Create Bootstrap Modal
-    const loginModal = new bootstrap.Modal(modalElement);
-
-    // Open Login Popup
-    loginButton.addEventListener("click", function () {
-
-        loginModal.show();
-
-    });
-
-    // Login Form Submit
     loginForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-        alert("Your form has been submitted successfully!");
+        alert("Login form submitted successfully!");
 
         loginForm.reset();
 
-        loginModal.hide();
+        const modal = bootstrap.Modal.getInstance(
+            document.getElementById("myModal")
+        );
+
+        modal.hide();
+
+    });
+
+
+    // Order Form
+    const orderForm = document.getElementById("orderForm");
+
+    orderForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        alert("Your order form has been submitted successfully!");
+
+        orderForm.reset();
 
     });
 
