@@ -26,32 +26,38 @@ body {
 }
 
 /* =========================================
-   NAVBAR
+   NAVBAR - FIXED SAME SIZE ON ALL PAGES
    ========================================= */
 
-.navbar.bg-info {
+.navbar {
     background-color: var(--dark-purple) !important;
-    padding: 12px 25px;
+    padding: 8px 35px !important;
+    min-height: 66px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
 }
 
-/* Hide empty nested navbar */
-.navbar .container-fluid > .navbar {
-    display: none;
+/* Navbar container */
+.navbar > .container-fluid {
+    display: flex;
+    align-items: center;
 }
 
-/* Navbar main layout */
+/* Navbar collapse */
 .navbar .collapse.navbar-collapse {
     width: 100%;
+    align-items: center;
 }
 
 /* Navigation links */
 .navbar .navbar-nav {
-    width: 100%;
+    width: auto;
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 8px;
+    margin-bottom: 0;
 }
 
 /* Individual links */
@@ -70,25 +76,38 @@ body {
     color: var(--cyan) !important;
 }
 
-/* LOGIN BUTTON - MOVE TO RIGHT */
-.navbar .navbar-nav > .btn-primary {
-    margin-left: auto;
-    background-color: var(--main-purple);
-    border: 1px solid var(--main-purple);
-    color: white;
-    padding: 11px 22px;
+/* =========================================
+   LOGIN BUTTON - CORRECTED SIZE
+   ========================================= */
+
+.navbar .login-button,
+.navbar .btn-primary {
+    margin-left: auto !important;
+    background-color: var(--main-purple) !important;
+    border: none !important;
+    color: white !important;
+    padding: 8px 14px !important;
+    height: 40px;
+    min-height: 40px;
     border-radius: 7px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
     transition: 0.3s ease;
 }
 
 /* Login hover */
-.navbar .navbar-nav > .btn-primary:hover {
-    background-color: var(--cyan);
-    border-color: var(--cyan);
-    color: var(--dark-purple);
+.navbar .login-button:hover,
+.navbar .btn-primary:hover {
+    background-color: var(--cyan) !important;
+    color: var(--dark-purple) !important;
 }
 
 /* Navbar toggler */
@@ -317,7 +336,7 @@ body {
 @media screen and (max-width: 575px) {
 
     .navbar {
-        padding: 8px 12px;
+        padding: 8px 12px !important;
     }
 
     .navbar .navbar-nav {
@@ -326,8 +345,9 @@ body {
         gap: 3px;
     }
 
-    .navbar .navbar-nav > .btn-primary {
-        margin-left: 0;
+    .navbar .login-button,
+    .navbar .btn-primary {
+        margin-left: 0 !important;
         margin-top: 10px;
     }
 
