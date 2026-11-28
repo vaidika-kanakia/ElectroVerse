@@ -6,9 +6,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -18,7 +22,33 @@
             background-color: #F7F7FC;
         }
 
-        /* Contact Page Heading */
+        /* Navbar */
+        .navbar {
+            background-color: #171329 !important;
+            padding: 12px 35px;
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+            margin-right: 15px;
+        }
+
+        .navbar .nav-link:hover {
+            color: #28D7FF !important;
+        }
+
+        .navbar .btn-primary {
+            background-color: #7867FF;
+            border: none;
+            padding: 12px 25px;
+        }
+
+        .navbar .btn-primary:hover {
+            background-color: #28D7FF;
+            color: #171329;
+        }
+
+        /* Contact Banner */
         .contact-banner {
             background: #29204A;
             color: white;
@@ -36,7 +66,7 @@
             margin-bottom: 0;
         }
 
-        /* Main Contact Section */
+        /* Contact Section */
         .contact-section {
             padding-top: 45px;
             padding-bottom: 45px;
@@ -116,7 +146,7 @@
             color: white;
         }
 
-        /* Map */
+        /* Google Map */
         .map-section {
             margin-bottom: 45px;
         }
@@ -134,6 +164,25 @@
             border-radius: 12px;
         }
 
+        /* Footer */
+        .footer {
+            padding-top: 30px;
+        }
+
+        .footer a {
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #28D7FF !important;
+        }
+
+        .social-icons a {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        /* Mobile Responsive */
         @media (max-width: 576px) {
             .contact-banner {
                 padding: 40px 15px;
@@ -151,288 +200,501 @@
             .map-section iframe {
                 height: 280px;
             }
+
+            .navbar {
+                padding: 12px 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<!-- Navbar: same Bootstrap classes and link styling as your Home page -->
-<nav class="navbar navbar-expand-sm bg-info navbar-dark">
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-sm navbar-dark">
     <div class="container-fluid">
 
         <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar"
-            aria-controls="collapsibleNavbar" aria-expanded="false"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapsibleNavbar"
+            aria-controls="collapsibleNavbar"
+            aria-expanded="false"
             aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
             <ul class="navbar-nav">
+
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="index.html">
+                    <a class="nav-link" href="index.html">
                         Home <i class="fa-solid fa-house-chimney"></i>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="product.html">product</a>
+                    <a class="nav-link" href="product.html">Product</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="aboutus.html">
+                    <a class="nav-link" href="aboutus.html">
                         About us <i class="fa-solid fa-address-card"></i>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="service.html">Services</a>
+                    <a class="nav-link" href="service.html">Services</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="contact.html">
+                    <a class="nav-link" href="contact.html">
                         Contact Us <i class="fa-solid fa-address-book"></i>
                     </a>
                 </li>
+
             </ul>
 
-            <button type="button" class="btn btn-primary ms-sm-auto mt-2 mt-sm-0"
-                data-bs-toggle="modal" data-bs-target="#myModal">
+            <!-- FIXED LOGIN BUTTON -->
+            <button type="button" id="loginBtn"
+                class="btn btn-primary ms-sm-auto mt-2 mt-sm-0">
+
                 Login <i class="fa-solid fa-right-to-bracket"></i>
+
             </button>
+
         </div>
     </div>
 </nav>
 
-<!-- Login Modal -->
-<div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
-    <div class="modal-dialog">
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="myModal"
+    tabindex="-1"
+    aria-labelledby="loginTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content">
 
             <div class="modal-header">
+
                 <h4 class="modal-title" id="loginTitle">
-                    Sign in <i class="fa-solid fa-user-plus"></i>
+                    Sign In <i class="fa-solid fa-user-plus"></i>
                 </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
             </div>
 
             <div class="modal-body">
-                <form>
+
+                <form id="loginForm">
+
                     <div class="mb-3">
-                        <label for="loginEmail" class="form-label">Email:</label>
-                        <input type="email" class="form-control" id="loginEmail"
-                            placeholder="Enter email">
+                        <label for="loginEmail" class="form-label">
+                            Email:
+                        </label>
+
+                        <input type="email"
+                            class="form-control"
+                            id="loginEmail"
+                            placeholder="Enter email"
+                            required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="loginPassword" class="form-label">Password:</label>
-                        <input type="password" class="form-control" id="loginPassword"
-                            placeholder="Enter password">
+                        <label for="loginPassword" class="form-label">
+                            Password:
+                        </label>
+
+                        <input type="password"
+                            class="form-control"
+                            id="loginPassword"
+                            placeholder="Enter password"
+                            required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="loginMobile" class="form-label">Mobile Number:</label>
-                        <input type="tel" class="form-control" id="loginMobile"
-                            placeholder="Enter mobile number">
+                        <label for="loginMobile" class="form-label">
+                            Mobile Number:
+                        </label>
+
+                        <input type="tel"
+                            class="form-control"
+                            id="loginMobile"
+                            placeholder="Enter mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="loginAddress" class="form-label">Address:</label>
-                        <input type="text" class="form-control" id="loginAddress"
-                            placeholder="Enter address">
+                        <label for="loginAddress" class="form-label">
+                            Address:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="loginAddress"
+                            placeholder="Enter address"
+                            required>
                     </div>
 
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="remember">
-                        <label class="form-check-label" for="remember">Remember me</label>
-                    </div>
-                </form>
-            </div>
+                        <input class="form-check-input"
+                            type="checkbox"
+                            id="remember">
 
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
-                    Submit
-                </button>
+                        <label class="form-check-label" for="remember">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                        Submit
+                    </button>
+
+                </form>
+
             </div>
 
         </div>
     </div>
 </div>
 
-<!-- Contact Banner -->
+
+<!-- CONTACT BANNER -->
 <div class="contact-banner">
+
     <h1>Contact Us</h1>
+
     <p>Electro Verse</p>
+
 </div>
 
-<!-- Contact Information and Order Form -->
+
+<!-- CONTACT INFORMATION AND ORDER FORM -->
 <div class="container contact-section">
+
     <div class="row g-4">
 
-        <!-- Address Information -->
+        <!-- CONTACT INFORMATION -->
         <div class="col-lg-5 col-md-6">
+
             <div class="contact-card">
+
                 <h3>Contact Information</h3>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
+
                     <div>
                         <strong>Our Address</strong>
-                        <p>Near Sandipani temple, Airport, Porbandar, 360575, Gujarat, India.</p>
+
+                        <p>
+                            Near Sandipani temple, Airport,
+                            Porbandar, 360575, Gujarat, India.
+                        </p>
                     </div>
+
                 </div>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-phone"></i>
                     </div>
+
                     <div>
                         <strong>Mobile Number</strong>
                         <p>6351713031</p>
                     </div>
+
                 </div>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-clock"></i>
                     </div>
+
                     <div>
                         <strong>Delivery Time</strong>
                         <p>24 X 7</p>
                     </div>
+
                 </div>
 
                 <div class="info-item">
+
                     <div class="info-icon">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
+
                     <div>
                         <strong>Email</strong>
                         <p>kanakiavedika0@gmail.com</p>
                     </div>
+
                 </div>
+
             </div>
         </div>
 
-        <!-- Order Cart Form -->
+
+        <!-- ORDER CART -->
         <div class="col-lg-7 col-md-6">
+
             <div class="contact-card">
+
                 <h3>Order Cart</h3>
 
                 <form action="/action_page.php" method="post">
 
                     <div class="mb-3">
-                        <label for="orderName" class="form-label">Full Name:</label>
-                        <input type="text" class="form-control" id="orderName"
-                            name="name" placeholder="Enter your name" required>
+
+                        <label for="orderName" class="form-label">
+                            Full Name:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="orderName"
+                            name="name"
+                            placeholder="Enter your name"
+                            required>
+
                     </div>
 
                     <div class="mb-3">
-                        <label for="orderEmail" class="form-label">Email:</label>
-                        <input type="email" class="form-control" id="orderEmail"
-                            name="email" placeholder="Enter your email" required>
+
+                        <label for="orderEmail" class="form-label">
+                            Email:
+                        </label>
+
+                        <input type="email"
+                            class="form-control"
+                            id="orderEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+
                     </div>
 
                     <div class="mb-3">
-                        <label for="orderMobile" class="form-label">Mobile Number:</label>
-                        <input type="tel" class="form-control" id="orderMobile"
-                            name="mobile" placeholder="Enter mobile number"
-                            pattern="[0-9]{10}" maxlength="10" required>
+
+                        <label for="orderMobile" class="form-label">
+                            Mobile Number:
+                        </label>
+
+                        <input type="tel"
+                            class="form-control"
+                            id="orderMobile"
+                            name="mobile"
+                            placeholder="Enter mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
+
                     </div>
 
                     <div class="mb-3">
-                        <label for="orderAddress" class="form-label">Address:</label>
-                        <textarea class="form-control" id="orderAddress"
-                            name="address" rows="3"
-                            placeholder="Enter your address" required></textarea>
+
+                        <label for="orderAddress" class="form-label">
+                            Address:
+                        </label>
+
+                        <textarea class="form-control"
+                            id="orderAddress"
+                            name="address"
+                            rows="3"
+                            placeholder="Enter your address"
+                            required></textarea>
+
                     </div>
 
                     <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox"
-                            id="rememberOrder" name="remember">
+
+                        <input class="form-check-input"
+                            type="checkbox"
+                            id="rememberOrder"
+                            name="remember">
+
                         <label class="form-check-label" for="rememberOrder">
                             Remember me
                         </label>
+
                     </div>
 
                     <button type="submit" class="submit-btn">
+
                         Submit <i class="fa-solid fa-paper-plane"></i>
+
                     </button>
 
                 </form>
+
             </div>
         </div>
 
     </div>
 </div>
 
-<!-- Google Map -->
+
+<!-- GOOGLE MAP -->
 <div class="container map-section">
+
     <h3 class="text-center">Find Our Location</h3>
 
     <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3708.7411737086068!2d69.66864827527344!3d21.635007130170393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3957cb4a88cfafe7%3A0x46d25a33599cf80c!2sShree%20Hari%20Temple!5e0!3m2!1sen!2sin!4v1719747752313!5m2!1sen!2sin"
-        allowfullscreen=""
+        allowfullscreen
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade">
     </iframe>
+
 </div>
 
-<!-- Footer: same content and structure as your original pages -->
+
+<!-- FOOTER -->
 <footer class="footer mt-5 bg-dark text-white">
+
     <div class="container">
+
         <div class="row">
 
-            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+            <div class="col-lg-4 col-md-6 mb-4">
+
                 <h5 class="text-uppercase">Electro Verse</h5>
-                <p>Near Sandipani temple,Airport,Porbandar,360575,Gujrat ,India.</p>
+
+                <p>
+                    Near Sandipani temple, Airport,
+                    Porbandar, 360575, Gujarat, India.
+                </p>
+
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
                 <h5 class="text-uppercase">Quick Links</h5>
+
                 <ul class="list-unstyled">
+
                     <li><a href="index.html" class="text-white">Home</a></li>
+
                     <li><a href="product.html" class="text-white">Product</a></li>
-                    <li><a href="aboutus.html" class="text-white">about Us</a></li>
+
+                    <li><a href="aboutus.html" class="text-white">About Us</a></li>
+
                     <li><a href="service.html" class="text-white">Services</a></li>
+
                     <li><a href="contact.html" class="text-white">Contact Us</a></li>
+
                 </ul>
+
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
                 <h5 class="text-uppercase">Contact Us</h5>
+
                 <p><b>Email: kanakiavedika0@gmail.com</b></p>
+
                 <p><b>Phone: +91 9016504447</b></p>
 
                 <div class="social-icons">
+
                     <a href="https://www.facebook.com/">
-                        <i class="fab fa-facebook-f ml-2 text-warning"></i>
+                        <i class="fab fa-facebook-f text-warning"></i>
                     </a>
+
                     <a href="https://www.twitter.com/">
-                        <i class="fab fa-twitter ml-2 text-warning"></i>
+                        <i class="fab fa-twitter text-warning"></i>
                     </a>
+
                     <a href="https://www.instagram.com/">
-                        <i class="fab fa-instagram ml-2 text-warning"></i>
+                        <i class="fab fa-instagram text-warning"></i>
                     </a>
-                    <a href="https://www.linkedin-in.com/">
-                        <i class="fab fa-linkedin-in ml-2 text-warning"></i>
+
+                    <a href="https://www.linkedin.com/">
+                        <i class="fab fa-linkedin-in text-warning"></i>
                     </a>
-                    <a href="https://www.youtube.com/channel/">
+
+                    <a href="https://www.youtube.com/">
                         <i class="fa-brands fa-youtube text-warning"></i>
                     </a>
+
                 </div>
+
             </div>
 
         </div>
     </div>
 
+
     <div class="text-center py-1 bg-secondary">
-        <small>© 2007-2024, electro verse.com, Inc. or its affiliates</small>
+
+        <small>
+            © 2007-2024, electro verse.com, Inc. or its affiliates
+        </small>
+
     </div>
+
 </footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- LOGIN BUTTON JAVASCRIPT FIX -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loginButton = document.getElementById("loginBtn");
+
+    const modalElement = document.getElementById("myModal");
+
+    const loginForm = document.getElementById("loginForm");
+
+    // Create Bootstrap Modal
+    const loginModal = new bootstrap.Modal(modalElement);
+
+    // Open Login Popup
+    loginButton.addEventListener("click", function () {
+
+        loginModal.show();
+
+    });
+
+    // Login Form Submit
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        alert("Your form has been submitted successfully!");
+
+        loginForm.reset();
+
+        loginModal.hide();
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
